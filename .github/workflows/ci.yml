@@ -68,7 +68,8 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    # Opt-in: set the repository variable ENABLE_DEPLOY=true once the deploy secrets exist.
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_DEPLOY == 'true'
     runs-on: ubuntu-latest
     environment: production   # add required reviewers in repo settings for manual approval
     steps:

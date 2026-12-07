@@ -35,6 +35,7 @@ sudo mkdir -p /opt/app && sudo chown "$USER" /opt/app
 ### GitHub Actions
 Repo secrets: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY` (dedicated deploy key), `DEPLOY_KNOWN_HOSTS` (output of `ssh-keyscan host`).
 Create a `production` environment and add required reviewers if you want manual approval before deploy.
+The deploy job is **opt-in**: it only runs when the repository variable `ENABLE_DEPLOY` is set to `true` (Settings > Secrets and variables > Actions > Variables). Without it, the pipeline stops after test and build, so a fresh fork stays green.
 
 ### GitLab CI
 CI/CD variables: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY` (masked/protected), `DEPLOY_KNOWN_HOSTS`. The deploy job is manual by default.
