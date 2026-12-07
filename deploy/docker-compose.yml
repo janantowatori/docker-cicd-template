@@ -1,0 +1,7 @@
+# Copy this file to the server (default: /opt/app/docker-compose.yml)
+services:
+  app:
+    image: ${IMAGE:?IMAGE is required}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"   # expose via a reverse proxy (nginx/caddy), not directly
