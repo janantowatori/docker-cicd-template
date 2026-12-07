@@ -7,7 +7,7 @@ VERSION = os.getenv("APP_VERSION", "dev")
 
 
 class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):  # noqa: N802 (stdlib naming)
+    def do_GET(self):
         if self.path == "/health":
             self._send(200, {"status": "ok", "version": VERSION})
         elif self.path == "/":
@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def run(port=8000):
-    HTTPServer(("0.0.0.0", port), Handler).serve_forever()  # noqa: S104
+    HTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 
 if __name__ == "__main__":
